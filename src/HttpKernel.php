@@ -10,6 +10,7 @@ use Klax\Container\Contract\ContainerInterface;
 use Klax\Http\Router\Contract\RouteCollectionInterface;
 use Klax\Http\Runner\Contract\HttpRunnerInterface;
 use Klax\HttpKernel\Runner\Contract\HttpKernelInterface;
+use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -44,6 +45,9 @@ class HttpKernel implements HttpKernelInterface
         }
     }
 
+    /**
+     * @throws ContainerExceptionInterface
+     */
     public function run(PsrContainerInterface $container): void
     {
         $container->get(HttpRunnerInterface::class)->run($container->get(
